@@ -1,13 +1,16 @@
 # Elemental Operator extended APIs
 
 The Elemental Operator exposes a set of APIs on the https://{Rancher Address}/elemental/ path.
-There are currently two exposed APIs:
+There are currently two APIs exposed:
 * register
 * build-image
 
-
+***
 ## register API
 ...
+
+
+***
 
 ## build-image API
 The API provides two endpoints
@@ -21,8 +24,8 @@ Evaluating a third endpoint to download the image (otherwise the url to download
 |---|---|---|
 | /download/{token} | GET | download the image |
 
-
-### /build-image POST
+### API format
+#### /build-image POST
 json content, expects two body parameters:
 - **token**: string &emsp; _the registrationToken from the associated MachineRegistration_
 - **url**: string &emsp;&emsp; _the URL of the base image to use to produce the image_
@@ -40,7 +43,7 @@ $> curl -kiX POST https://rancher.mydomain/elemental/build-image -d '{
 {"url":"https://download.opensuse.org/repositories/isv:/Rancher:/Elemental:/Dev:/Teal53/media/iso/elemental-teal.x86_64.iso","token":"gqpr66rm5rdxh8q96pqw2fnr2lplmf4qj7j5jl9g2hpqcttj62xx8k"}
 ```
 
-### /build-image/{token} GET
+#### /build-image/{token} GET
 json content, expects one path parameter:
 - **token** &emsp; _the registrationToken from the associated MachineRegistration_
 
@@ -59,6 +62,6 @@ $> curl -k https://rancher.mydomain/elemental/build-image/gqpr66rm5rdxh8q96pqw2f
 {"status":"Started"}
 ```
 
-## Internal design
+### Internal design
 
 ...
