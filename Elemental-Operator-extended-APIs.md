@@ -47,7 +47,8 @@ $> curl -kiX POST https://rancher.mydomain/elemental/build-image -d '{
 json content, expects one path parameter:
 - **token** &emsp; _the registrationToken from the associated MachineRegistration_
 
-returns a ***status*** parameter that may have one of the following values:
+returns the ***status*** and ***url*** parameters.
+The ***status*** parameter may have one of the following values:
 |||
 |---|---|
 |"Not Started"| image building has never been started for this registration |
@@ -55,11 +56,13 @@ returns a ***status*** parameter that may have one of the following values:
 |"Completed"  | image is ready to be downloaded |
 |"Failed"     | image build process failed |
 
+The ***url*** parameter stores the download url for the built image only when the status is _Completed_, is empty otherwise.
+
 example:
 
 ```
 $> curl -k https://rancher.mydomain/elemental/build-image/gqpr66rm5rdxh8q96pqw2fnr2lplmf4qj7j5jl9g2hpqcttj62xx8k
-{"status":"Started"}
+{"status":"Started","url":""}
 ```
 
 ### Internal design
